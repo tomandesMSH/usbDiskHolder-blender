@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USB &amp; SD Holder – 3D Model</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #1a1a1a; /* Tmavé pozadí, na kterém model vynikne */
+        font-family: sans-serif;
+        color: white;
+      }
+
+      header {
+        position: absolute; /* Nadpis bude plavat nad 3D scénou */
+        top: 20px;
+        left: 20px;
+        z-index: 10; /* Aby byl nadpis vidět před modelem */
+        pointer-events: none; /* Aby šlo klikat skrz nadpis na model */
+      }
+
+      header h1 {
+        margin: 0 0 6px;
+      }
+
+      header p {
+        margin: 0;
+        color: #aaa;
+        font-size: 14px;
+      }
+
+      #info {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        z-index: 10;
+        color: #888;
+        font-size: 13px;
+        pointer-events: none;
+      }
+
+      #container3D {
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+
+    <!-- Import map: odkud prohlížeč načte knihovnu three.js -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>USB &amp; SD Holder</h1>
+      <p>Držák na USB flash disky a SD karty – 3D model</p>
+    </header>
+
+    <div id="info">
+      <span id="dimensions">Načítání modelu…</span><br />
+      Levé tlačítko: otáčení · Kolečko: přiblížení · Pravé tlačítko: posun
+    </div>
+
+    <main>
+      <div id="container3D"></div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
